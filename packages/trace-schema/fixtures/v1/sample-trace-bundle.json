@@ -1,0 +1,59 @@
+{
+  "trace": {
+    "id": "11111111-1111-1111-1111-111111111111",
+    "created_at": "2026-01-21T00:00:00.000Z",
+    "name": "sample-trace",
+    "tags_json": ["fixture"],
+    "metadata_json": { "app": "examples" }
+  },
+  "spans": [
+    {
+      "id": "22222222-2222-2222-2222-222222222222",
+      "trace_id": "11111111-1111-1111-1111-111111111111",
+      "type": "workflow",
+      "name": "agent_run",
+      "start_time": "2026-01-21T00:00:00.000Z",
+      "end_time": "2026-01-21T00:00:01.000Z",
+      "status": "ok",
+      "attributes_json": { "workflow": "demo" }
+    },
+    {
+      "id": "33333333-3333-3333-3333-333333333333",
+      "trace_id": "11111111-1111-1111-1111-111111111111",
+      "parent_span_id": "22222222-2222-2222-2222-222222222222",
+      "type": "llm",
+      "name": "openai.chat.completions.create",
+      "start_time": "2026-01-21T00:00:00.100Z",
+      "end_time": "2026-01-21T00:00:00.900Z",
+      "status": "ok",
+      "attributes_json": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "latency_ms": 800,
+        "tokens": { "prompt": 10, "completion": 20, "total": 30 }
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "44444444-4444-4444-4444-444444444444",
+      "trace_id": "11111111-1111-1111-1111-111111111111",
+      "span_id": "33333333-3333-3333-3333-333333333333",
+      "kind": "llm_request",
+      "content_json": {
+        "model": "gpt-4o-mini",
+        "messages": [{ "role": "user", "content": "Say hello in one sentence." }]
+      }
+    },
+    {
+      "id": "55555555-5555-5555-5555-555555555555",
+      "trace_id": "11111111-1111-1111-1111-111111111111",
+      "span_id": "33333333-3333-3333-3333-333333333333",
+      "kind": "llm_response",
+      "content_json": {
+        "output_text": "Hello! Nice to meet you."
+      }
+    }
+  ]
+}
+

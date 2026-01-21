@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trace2test.dev/schemas/v1/trace2test.schema.json",
+  "title": "Trace2Test Schema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["Trace", "Span", "Artifact", "TraceCreateRequest", "SpanCreateRequest", "ArtifactCreateRequest", "TraceDetailResponse"],
+  "properties": {
+    "Trace": { "$ref": "#/$defs/Trace" },
+    "Span": { "$ref": "#/$defs/Span" },
+    "Artifact": { "$ref": "#/$defs/Artifact" },
+    "TraceCreateRequest": { "$ref": "#/$defs/TraceCreateRequest" },
+    "SpanCreateRequest": { "$ref": "#/$defs/SpanCreateRequest" },
+    "ArtifactCreateRequest": { "$ref": "#/$defs/ArtifactCreateRequest" },
+    "TraceDetailResponse": { "$ref": "#/$defs/TraceDetailResponse" }
+  },
+  "$defs": {
+    "UUID": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ISOString": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "JSONValue": {
+      "description": "Arbitrary JSON value.",
+      "oneOf": [
+        { "type": "null" },
+        { "type": "boolean" },
+        { "type": "number" },
+        { "type": "string" },
+        { "type": "array", "items": { "$ref": "#/$defs/JSONValue" } },
+        {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/JSONValue" }
+        }
+      ]
+    },
+    "SpanType": {
+      "type": "string",
+      "enum": ["llm", "tool", "retrieval", "workflow", "guardrail", "custom"]
+    },
+    "SpanStatus": {
+      "type": "string",
+      "enum": ["ok", "error"]
+    },
+    "ArtifactKind": {
+      "type": "string",
+      "enum": [
+        "llm_request",
+        "llm_response",
+        "tool_args",
+        "tool_result",
+        "retrieval_docs",
+        "log",
+        "custom"
+      ]
+    },
+    "Trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "created_at"],
+      "properties": {
+        "id": { "$ref": "#/$defs/UUID" },
+        "created_at": { "$ref": "#/$defs/ISOString" },
+        "name": { "type": "string" },
+        "tags_json": { "$ref": "#/$defs/JSONValue" },
+        "metadata_json": { "$ref": "#/$defs/JSONValue" }
+      }
+    },
+    "Span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "trace_id", "type", "start_time"],
+      "properties": {
+        "id": { "$ref": "#/$defs/UUID" },
+        "trace_id": { "$ref": "#/$defs/UUID" },
+        "parent_span_id": { "$ref": "#/$defs/UUID" },
+        "type": { "$ref": "#/$defs/SpanType" },
+        "name": { "type": "string" },
+        "start_time": { "$ref": "#/$defs/ISOString" },
+        "end_time": { "$ref": "#/$defs/ISOString" },
+        "status": { "$ref": "#/$defs/SpanStatus" },
+        "attributes_json": { "$ref": "#/$defs/JSONValue" }
+      }
+    },
+    "Artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "trace_id", "kind"],
+      "properties": {
+        "id": { "$ref": "#/$defs/UUID" },
+        "trace_id": { "$ref": "#/$defs/UUID" },
+        "span_id": { "$ref": "#/$defs/UUID" },
+        "kind": { "$ref": "#/$defs/ArtifactKind" },
+        "content_json": { "$ref": "#/$defs/JSONValue" },
+        "content_text": { "type": "string" },
+        "bytes_path": { "type": "string" },
+        "sha256": { "type": "string" }
+      }
+    },
+    "TraceCreateRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "tags_json": { "$ref": "#/$defs/JSONValue" },
+        "metadata_json": { "$ref": "#/$defs/JSONValue" }
+      }
+    },
+    "SpanCreateRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["span"],
+      "properties": {
+        "span": { "$ref": "#/$defs/Span" }
+      }
+    },
+    "ArtifactCreateRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact"],
+      "properties": {
+        "artifact": { "$ref": "#/$defs/Artifact" }
+      }
+    },
+    "TraceDetailResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trace", "spans", "artifacts"],
+      "properties": {
+        "trace": { "$ref": "#/$defs/Trace" },
+        "spans": { "type": "array", "items": { "$ref": "#/$defs/Span" } },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/Artifact" } }
+      }
+    }
+  }
+}
+

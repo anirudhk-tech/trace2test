@@ -1,0 +1,25 @@
+{
+  "name": "@trace2test/trace-schema",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./v1/schema": "./v1/trace2test.schema.json",
+    "./v1/fixtures/sample-trace-bundle": "./fixtures/v1/sample-trace-bundle.json"
+  },
+  "files": [
+    "dist",
+    "v1",
+    "fixtures"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "echo \"(lint placeholder)\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}
+

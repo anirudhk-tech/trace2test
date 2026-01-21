@@ -1,0 +1,16 @@
+{
+  "name": "trace2test-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "uvicorn trace2test_local_api.app:app --reload --port 4318",
+    "dev:dashboard": "npm --workspace apps/dashboard run dev",
+    "dev": "npm run dev:dashboard",
+    "lint": "npm --workspaces run lint",
+    "typecheck": "npm --workspaces run typecheck"
+  }
+}
+
